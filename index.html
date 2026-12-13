@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06080D">
+<title>VHT MOVIE REVIEW AI V4</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+:root{--red:#EF4444;--gold:#F59E0B}
+html,body{background:#06080D;color:#e5e7eb;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding-top:env(safe-area-inset-top)}
+.glass{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:16px}
+.in{width:100%;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:.7rem .8rem;color:#fff;font-size:16px;outline:none}
+.in:focus{border-color:var(--red)}
+.btn{background:linear-gradient(135deg,#EF4444,#b91c1c);color:#fff;font-weight:700;border-radius:12px;padding:.8rem 1rem;box-shadow:0 6px 22px rgba(239,68,68,.35)}
+.btn:active{transform:scale(.98)}.btn.gold{background:linear-gradient(135deg,#F59E0B,#b45309);box-shadow:0 6px 22px rgba(245,158,11,.3)}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.35rem .8rem;font-size:13px}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.nav{position:fixed;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom);background:rgba(6,8,13,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x;scroll-snap-type:x proximity;scrollbar-width:none;z-index:30}
+.nav::-webkit-scrollbar{display:none}
+.nav button{flex:0 0 auto;width:84px;scroll-snap-align:center;padding:.55rem .3rem;font-size:11px;white-space:nowrap;color:#9ca3af;display:flex;flex-direction:column;align-items:center;gap:2px;-webkit-tap-highlight-color:transparent}
+.nav button.on{color:var(--gold);box-shadow:inset 0 2px 0 var(--gold)}
+.api-btn{flex:0 0 auto;background:linear-gradient(135deg,#F59E0B,#b45309);color:#fff;font-weight:800;font-size:12px;padding:.5rem .75rem;border-radius:999px;box-shadow:0 4px 16px rgba(245,158,11,.4);white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.api-btn:active{transform:scale(.96)}
+pre{white-space:pre-wrap;font-size:12px;color:#cbd5e1}
+#splash{position:fixed;inset:0;background:#06080D;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;transition:opacity .8s}
+</style></head>
+<body>
+<div id="splash"><div style="font-size:54px">🎬</div>
+<h1 class="text-3xl font-black mt-3" style="color:#EF4444;letter-spacing:.04em">VHT MOVIE REVIEW AI V4</h1>
+<p class="text-amber-400 mt-1 font-semibold">Multi-Scene &amp; Character Cinema Engine</p>
+<p class="text-xs text-gray-400 mt-8">© 2026 Copyright by Dev VŨ HUY TÙNGG. All Rights Reserved.</p></div>
+<header class="sticky top-0 z-20 px-4 py-3 flex items-center gap-3" style="background:rgba(6,8,13,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08);padding-top:max(.75rem,env(safe-area-inset-top))">
+<div class="text-2xl">🎬</div><div class="min-w-0 flex-1"><div class="font-black text-red-500 leading-tight">VHT MOVIE REVIEW AI V4</div>
+<div class="text-[10px] text-gray-400 truncate">© 2026 Copyright by Dev VŨ HUY TÙNGG. All Rights Reserved.</div></div>
+<button class="api-btn" onclick="set('tab',7,1);scrollTo(0,0)">⚙️ Cài đặt API</button></header>
+<main id="main" class="p-3 space-y-3 max-w-xl mx-auto" style="padding-bottom:130px"></main>
+<footer class="text-center text-[11px] text-gray-500 pb-28 px-4">© 2026 Copyright by Dev VŨ HUY TÙNGG. All Rights Reserved.</footer>
+<nav class="nav" id="nav"></nav>
+<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-24 bg-black/90 border border-white/20 rounded-xl px-4 py-2 text-sm z-50 hidden"></div>
+<script>
+const $=s=>document.querySelector(s),COPY='© 2026 Copyright by Dev VŨ HUY TÙNGG. All Rights Reserved.';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS=localStorage;
+const D={tab:0,film:'',sum:'',n:8,genre:'action',title:'',cast:[],scenes:[],ratio:'9:16',cut:1,lut:0,lv:8,music:true,mv:.5,vid:'pNInz6obpgDQGcFmaJgB',model:'eleven_multilingual_v2',fal:'fal-ai/kling-video/v1.6/standard/text-to-video',br:2.5,libG:'action',libQ:'',libTo:0,sec:''};
+let S=Object.assign({},D,JSON.parse(LS.vht4||'{}')),K=JSON.parse(LS.vht4k||'{}');
+const save=()=>{try{LS.vht4=JSON.stringify(S)}catch(e){toast('Bộ nhớ đầy, ảnh khuôn mặt có thể không lưu')}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hidden');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.add('hidden'),2600)}
+function set(k,v,re){S[k]=v;save();if(re)render()}
+/* ===== DATA ===== */
+const G={
+action:{n:'Hành động Mỹ',st:'phong cách đường phố Mỹ hiện đại',mood:55,L:['Con hẻm mưa đêm','Phòng thẩm vấn ánh đèn lạnh','Cao tốc rượt đuổi','Sân thượng hoàng hôn','Kho hàng bỏ hoang','Sòng bạc xa hoa','Bãi đỗ xe ngầm','Cầu vượt thành phố']},
+horror:{n:'Kinh dị / Tâm lý',st:'tối màu u ám, hơi nhàu cũ',mood:41,L:['Bệnh viện bỏ hoang','Hành lang khách sạn cũ','Tầng hầm ẩm mốc','Căn nhà gỗ giữa rừng','Phòng bệnh tâm thần','Nhà thờ đổ nát','Nghĩa trang sương mù','Phòng ngủ trẻ em bỏ hoang']},
+ancient:{n:'Cổ trang kiếm hiệp',st:'cổ trang kiếm hiệp, vải lụa thêu tinh xảo',mood:49,L:['Cung điện hoàng gia','Rừng trúc kiếm khách','Khách điếm ven đường','Đỉnh núi tuyết sơn','Thành lâu biên ải','Ngục tối hoàng cung','Hồ sen dưới trăng','Võ đài thiên hạ']},
+scifi:{n:'Khoa học viễn tưởng',st:'giáp công nghệ tương lai',mood:61,L:['Trạm vũ trụ quỹ đạo','Phòng thí nghiệm AI','Thành phố neon 2099','Sa mạc hành tinh đỏ','Cabin tàu vũ trụ','Hầm chứa người máy','Cổng không gian','Sảnh trung tâm dữ liệu']},
+survival:{n:'Sinh tồn',st:'đồ sinh tồn rách bẩn, dính bụi',mood:46,L:['Rừng Amazon rậm rạp','Hoang mạc cháy nắng','Đảo hoang giữa biển','Hang động ngầm','Thị trấn hậu tận thế','Dãy núi băng giá','Chiếc bè giữa bão','Trạm xăng bỏ hoang']},
+drama:{n:'Tình cảm / Drama',st:'thời trang thanh lịch',mood:58,L:['Biệt thự tiệc tối','Phòng xử án','Quán cà phê mưa','Sân ga chia tay','Phòng khách sang trọng','Ban công nhìn thành phố','Nhà hàng ánh nến','Hành lang bệnh viện']}};
+const MODS=['ban đêm','hoàng hôn','bình minh','trời mưa','sương mù','đèn neon','ánh trăng','bão tố','nắng gắt'];
+const NAMES=['Kai','Vera','Lão Hắc','Mira','Dante','Lila'],ROLES=['Nam chính','Nữ phản diện','Ông trùm','Đồng đội','Đối thủ','Nhân chứng'],AGES=[28,32,58,26,35,19],
+GARM=['áo khoác da đen','vest trắng, tóc đỏ rực','áo choàng sẫm màu, râu bạc','áo hoodie xám gọn gàng','áo khoác xanh quân đội','áo sáng màu giản dị'],
+FEAT=['vết sẹo nhỏ dưới mắt','ánh mắt sắc lạnh','nhẫn vàng lớn trên tay','tóc đuôi ngựa, mắt nâu sáng','hình xăm trên cổ','mắt xanh, tàn nhang'];
+const BEATS=['Hook 3 giây','Mở đầu','Biến cố','Đồng minh','Phản diện lộ diện','Leo thang','Rượt đuổi','Phản bội','Đáy vực','Kế hoạch','Cao trào','Cú Twist','Hệ quả','Kết mở','Kêu gọi'];
+const BA=[[0],[0],[0,3],[0,2],[1],[0,1],[0,3],[0,4],[0],[0,3],[0,1],[1,2],[0],[0],[0]];
+const BANG=[1,0,6,2,5,6,3,2,0,6,5,4,0,1,0];
+const ANG=[{n:'Close-up biểu cảm',e:'extreme emotional close-up, 85mm'},{n:'Wide Shot toàn cảnh',e:'epic wide establishing shot'},{n:'Over-the-Shoulder',e:'over-the-shoulder dialogue shot'},{n:'Drone rượt đuổi',e:'aerial drone chase shot'},{n:'Dutch Angle căng thẳng',e:'tense dutch angle'},{n:'Low Angle anh hùng',e:'heroic low angle'},{n:'Tracking Shot',e:'smooth tracking shot'}];
+const NARR=[(f,A)=>`Bạn sẽ không tin nổi chuyện gì xảy ra trong "${f}" — và cái kết sẽ khiến bạn rợn người!`,
+(f,A)=>`Mọi chuyện bắt đầu khi ${A} sống một cuộc đời bình thường, cho đến khi bóng tối gõ cửa.`,
+(f,A)=>`Một biến cố bất ngờ kéo ${A} vào vòng xoáy mà không ai có thể thoát ra.`,
+(f,A,B,C)=>`Không đơn độc, ${C} xuất hiện và đưa ra một lời đề nghị đầy bí ẩn.`,
+(f,A,B)=>`Nhưng ${B} mới là kẻ giật dây đứng sau tất cả.`,
+(f,A)=>`Mọi thứ leo thang. Mỗi bước đi của ${A} đều phải trả giá bằng máu.`,
+(f,A)=>`Cuộc rượt đuổi nghẹt thở bắt đầu — ${A} chỉ còn vài giây để quyết định.`,
+(f,A,B,C,E)=>`Rồi cú phản bội tàn nhẫn: kẻ đáng tin nhất, ${E}, lại là người bán đứng ${A}.`,
+(f,A)=>`${A} mất tất cả, tưởng chừng không còn đường lui.`,
+(f,A)=>`Nhưng từ đáy vực, ${A} vạch ra một kế hoạch liều lĩnh nhất đời mình.`,
+(f,A,B)=>`Cao trào bùng nổ: ${A} đối đầu trực diện với ${B}.`,
+(f,A,B)=>`Và rồi cú twist chấn động: sự thật hoàn toàn khác những gì ${B} từng nói!`,
+(f,A)=>`Cái giá phải trả quá đắt, nhưng sự thật cuối cùng đã được phơi bày.`,
+(f,A)=>`Kết thúc mở: liệu ${A} đã thật sự thoát? Câu trả lời nằm trong ánh mắt cuối cùng.`,
+(f)=>`Nếu thấy hay, hãy theo dõi kênh để xem thêm những bộ phim đỉnh cao như "${f}"!`];
+const TITLES=f=>[`🔥 ${f}: Cú Twist Cuối Phim Khiến Cả Rạp Chết Lặng!`,`😱 Sự Thật Kinh Hoàng Phía Sau "${f}"`,`💥 Tóm Tắt ${f}: Càng Xem Càng Nghẹt Thở`][Math.floor(Math.random()*3)];
+const LB=['Teal & Orange','Dark Thriller','Horror Cold Blue','Vintage Film','Neon Noir','Golden Hour','Bleach Bypass','Sci-Fi Cyan','Blood Red','Sepia Epic'],LC=['#0e7490','#111827','#1e40af','#b45309','#a21caf','#f59e0b','#6b7280','#06b6d4','#991b1b','#92400e'];
+const LUTS=[];LB.forEach((b,bi)=>{for(let l=1;l<=20;l++)LUTS.push({n:`${b} ${String(l).padStart(2,'0')}`,c:LC[bi],a:.06+l*.012})});
+const lutName=()=>`${LB[Math.floor(S.lut/1)]} ${String(S.lv).padStart(2,'0')}`;
+const lutTint=()=>({c:LC[S.lut],a:.06+S.lv*.012});
+/* ===== BUILD ===== */
+const anchor=c=>`[${c.name}: ${c.age}yo ${c.role}, ${c.outfit}, ${c.feat}; consistent identical face and outfit in every scene]`;
+function P(s){const cs=s.chars.map(i=>S.cast[i]).filter(Boolean);
+return `${ANG[s.ang].e}, ${s.loc}. ${cs.map(anchor).join(' ')} Story beat: ${BEATS[s.b]}. ARRI Alexa 65, 35mm Anamorphic Lens, Photorealistic 8K, Cinematic Lighting, Film Grain, ${lutName()} color grade, ${S.ratio} aspect ratio.`}
+const durOf=t=>Math.max(4,Math.ceil(t.trim().split(/\s+/).length/2.8)+1);
+async function gen(b){
+ if(!S.film.trim()&&!S.sum.trim())return toast('Nhập tên phim hoặc tóm tắt cốt truyện');
+ const g=G[S.genre],f=S.film.trim()||'Phim Bí Ẩn',n=S.n,cc=Math.min(6,2+Math.floor(n/3));
+ b.disabled=true;b.textContent='Đang dựng kịch bản…';
+ S.title=TITLES(f);
+ S.cast=NAMES.slice(0,cc).map((nm,i)=>({id:i,name:nm,role:ROLES[i],age:AGES[i],outfit:GARM[i]+', '+g.st,feat:FEAT[i],lock:true,face:''}));
+ const off=Math.floor(Math.random()*8),nm=i=>S.cast[i%cc].name;
+ S.scenes=[...Array(n)].map((_,i)=>{const bt=Math.round(i*14/(n-1)),ch=[...new Set(BA[bt].map(x=>x%cc))];
+  const narr=NARR[bt](f,nm(0),nm(1),nm(2),nm(4));
+  return{b:bt,loc:g.L[(i+off)%8]+', '+MODS[(i*2+off)%9],chars:ch,ang:BANG[bt],narr,dur:durOf(narr)}});
+ if(K.gem){try{
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+K.gem,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:`Viết ${n} câu lời bình review phim kịch tính bằng tiếng Việt cho phim "${f}" (${g.n}). Cốt truyện: ${S.sum}. Nhân vật: ${S.cast.map(c=>c.name+' ('+c.role+')').join(', ')}. Cấu trúc: Hook 3s đầu, cao trào, twist, kết mở. Mỗi câu tối đa 30 từ. Chỉ trả về mảng JSON các chuỗi.`}]}]})});
+  const j=await r.json(),t=j.candidates[0].content.parts[0].text.replace(/```json|```/g,'').trim(),a=JSON.parse(t);
+  if(Array.isArray(a))S.scenes.forEach((s,i)=>{if(a[i]){s.narr=a[i];s.dur=durOf(a[i])}});toast('Đã dùng Gemini viết lời bình')}catch(e){toast('Gemini lỗi, dùng kịch bản mẫu')}}
+ save();render();
+}
+/* ===== TABS ===== */
+const TABS=[['clapperboard','Đạo diễn'],['users','Nhân vật'],['map-pin','Bối cảnh'],['mic','Giọng Adam'],['film','Render'],['camera','Góc máy'],['palette','Màu & Âm'],['settings','API']];
+const opt=(arr,sel)=>arr.map((x,i)=>`<option value="${i}" ${i==sel?'selected':''}>${esc(x)}</option>`).join('');
+const T=[
+()=>`<div class="glass p-4 space-y-3"><h2 class="font-bold text-lg">🎬 Auto Review Director</h2>
+<input class="in" placeholder="Tên phim" value="${esc(S.film)}" onchange="set('film',this.value)">
+<textarea class="in" rows="4" placeholder="Tóm tắt sơ lược cốt truyện" onchange="set('sum',this.value)">${esc(S.sum)}</textarea>
+<label class="text-sm text-gray-300">Số phân cảnh: <b id="nv" class="text-amber-400">${S.n}</b></label>
+<input type="range" min="5" max="15" value="${S.n}" class="w-full" oninput="$('#nv').textContent=this.value" onchange="set('n',+this.value)">
+<select class="in" onchange="set('genre',this.value)">${Object.entries(G).map(([k,g])=>`<option value="${k}" ${S.genre==k?'selected':''}>${g.n}</option>`).join('')}</select>
+<button class="btn w-full" onclick="gen(this)">⚡ Tạo kịch bản review</button></div>`+(S.scenes.length?`
+<div class="glass p-4"><div class="text-xs text-amber-400">Tiêu đề</div><div class="font-bold">${esc(S.title)}</div>
+<div class="flex flex-wrap gap-2 mt-3">${S.cast.map(c=>`<span class="chip">${esc(c.name)} · ${esc(c.role)}</span>`).join('')}</div></div>
+${S.scenes.map((s,i)=>`<div class="glass p-3"><div class="flex justify-between text-xs"><b class="text-amber-400">Cảnh ${i+1}: ${BEATS[s.b]}</b><span>${s.dur}s</span></div>
+<div class="text-xs text-gray-400 mt-1">📍 ${esc(s.loc)} · 🎥 ${ANG[s.ang].n}</div>
+<textarea class="in mt-2" rows="3" onchange="ed(${i},this.value)">${esc(s.narr)}</textarea>
+<details class="mt-2"><summary class="text-xs text-red-400">Prompt cảnh</summary><pre>${esc(P(s))}</pre></details>
+<button class="chip mt-2" onclick="cp(${i})">Sao chép prompt</button></div>`).join('')}`:'')
+,()=>`<div class="glass p-4 flex items-center justify-between"><h2 class="font-bold">👥 Dàn nhân vật (${S.cast.length}/6)</h2><button class="chip on" onclick="addC()">+ Thêm</button></div>
+${S.cast.map((c,i)=>`<div class="glass p-3 space-y-2"><div class="flex gap-3 items-center">
+<label class="w-16 h-16 rounded-full overflow-hidden bg-white/10 flex items-center justify-center text-xl shrink-0">${c.face?`<img src="${c.face}" class="w-full h-full object-cover">`:'📷'}<input type="file" accept="image/*" class="hidden" onchange="face(${i},this)"></label>
+<input class="in" value="${esc(c.name)}" onchange="cf(${i},'name',this.value)"></div>
+<div class="grid grid-cols-2 gap-2"><input class="in" value="${esc(c.role)}" onchange="cf(${i},'role',this.value)"><input class="in" type="number" value="${c.age}" onchange="cf(${i},'age',this.value)"></div>
+<input class="in" value="${esc(c.outfit)}" placeholder="Trang phục" onchange="cf(${i},'outfit',this.value)"><input class="in" value="${esc(c.feat)}" placeholder="Đặc điểm" onchange="cf(${i},'feat',this.value)">
+<div class="flex justify-between items-center text-sm"><label><input type="checkbox" ${c.lock?'checked':''} onchange="cf(${i},'lock',this.checked)"> Khóa diện mạo</label><button class="text-red-400" onclick="delC(${i})">Xóa</button></div>
+<pre>${esc(anchor(c))}</pre></div>`).join('')||'<div class="glass p-4 text-sm text-gray-400">Chưa có nhân vật. Tạo kịch bản ở tab Đạo diễn hoặc bấm Thêm.</div>'}
+${S.scenes.length?`<div class="glass p-4"><h3 class="font-bold mb-2">Ai xuất hiện ở cảnh nào (tối đa 3)</h3>${S.scenes.map((s,i)=>`<div class="mb-2"><div class="text-xs text-gray-400">Cảnh ${i+1}</div><div class="flex flex-wrap gap-1">${S.cast.map((c,j)=>`<button class="chip ${s.chars.includes(j)?'on':''}" onclick="tg(${i},${j})">${esc(c.name)}</button>`).join('')}</div></div>`).join('')}</div>`:''}`
+,()=>{const g=G[S.libG],q=S.libQ.toLowerCase(),items=g.L.flatMap(l=>MODS.map(m=>l+', '+m)).filter(x=>x.toLowerCase().includes(q));
+return `<div class="glass p-4 space-y-3"><h2 class="font-bold">📍 Thư viện ${Object.keys(G).reduce((a,k)=>a+G[k].L.length*MODS.length,0)} bối cảnh</h2>
+<div class="flex flex-wrap gap-2">${Object.entries(G).map(([k,v])=>`<button class="chip ${S.libG==k?'on':''}" onclick="set('libG','${k}',1)">${v.n}</button>`).join('')}</div>
+<input class="in" placeholder="Tìm bối cảnh…" value="${esc(S.libQ)}" onchange="set('libQ',this.value,1)">
+<select class="in" onchange="set('libTo',+this.value)">${S.scenes.length?S.scenes.map((s,i)=>`<option value="${i}" ${S.libTo==i?'selected':''}>Áp dụng cho cảnh ${i+1}</option>`).join(''):'<option>Chưa có cảnh</option>'}</select></div>
+<div class="grid grid-cols-1 gap-2">${items.slice(0,80).map(x=>`<button class="glass p-3 text-left text-sm" onclick="loc(this.dataset.l)" data-l="${esc(x)}">📍 ${esc(x)}</button>`).join('')}</div>`},
+()=>`<div class="glass p-4 space-y-3"><h2 class="font-bold">🎙️ Adam – Deep Movie Narrator</h2>
+<input class="in" value="${esc(S.vid)}" onchange="set('vid',this.value)" placeholder="Voice ID"><input class="in" value="${esc(S.model)}" onchange="set('model',this.value)" placeholder="Model">
+<textarea id="vt" class="in" rows="3">Đêm đó, thành phố chìm trong mưa. Và không ai biết rằng, sự thật đang chờ ở cuối con hẻm.</textarea>
+<button class="btn w-full" onclick="testEL()">▶ Nghe thử ElevenLabs (Adam)</button><button class="btn gold w-full" onclick="testOff()">▶ Nghe thử Adam Offline (trình duyệt)</button>
+<label class="text-sm text-gray-300">Giọng phụ cho thoại nhân vật (offline)</label><select id="sv" class="in" onchange="set('sec',this.value)"></select></div>`,
+()=>`<div class="glass p-4 space-y-3"><h2 class="font-bold">☁️ Render Fal.ai</h2>
+<select class="in" onchange="set('fal',this.value)">${['fal-ai/kling-video/v1.6/standard/text-to-video','fal-ai/minimax/video-01','fal-ai/wan-t2v'].map(m=>`<option ${S.fal==m?'selected':''}>${m}</option>`).join('')}</select>
+<button class="btn w-full" onclick="renderFal()">🚀 Gửi render hàng loạt các cảnh</button><div id="falout" class="space-y-2"></div></div>
+<div class="glass p-4 space-y-3"><h2 class="font-bold">🎞️ Local Movie Recap Renderer</h2>
+<canvas id="cv" class="w-full rounded-xl bg-black" style="aspect-ratio:${S.ratio=='9:16'?'9/16':'16/9'};max-height:70vh;object-fit:contain"></canvas>
+<div class="h-2 bg-white/10 rounded"><div id="pg" class="h-2 rounded bg-red-500" style="width:0"></div></div><div id="st" class="text-xs text-gray-400">Sẵn sàng.</div>
+<button id="rb" class="btn w-full" onclick="renderLocal()">🎬 Render video (.mp4/.webm)</button><div id="vo"></div></div>`,
+()=>`<div class="glass p-4 space-y-3"><h2 class="font-bold">🎥 Góc máy &amp; nhịp dựng</h2>
+<div class="flex gap-2">${['9:16','16:9'].map(r=>`<button class="chip ${S.ratio==r?'on':''}" onclick="set('ratio','${r}',1)">${r} ${r=='9:16'?'TikTok/Shorts':'YouTube'}</button>`).join('')}</div>
+<label class="text-sm">Nhịp cắt cảnh</label><div class="flex gap-2">${[[1.3,'Nhanh'],[1,'Vừa'],[.75,'Chậm']].map(([v,l])=>`<button class="chip ${S.cut==v?'on':''}" onclick="set('cut',${v},1)">${l}</button>`).join('')}</div></div>
+${S.scenes.map((s,i)=>`<div class="glass p-3"><div class="text-xs text-amber-400 mb-1">Cảnh ${i+1}: ${BEATS[s.b]}</div><select class="in" onchange="S.scenes[${i}].ang=+this.value;save()">${opt(ANG.map(a=>a.n),s.ang)}</select></div>`).join('')||'<div class="glass p-4 text-sm text-gray-400">Hãy tạo kịch bản trước.</div>'}`,
+()=>`<div class="glass p-4 space-y-3"><h2 class="font-bold">🎨 Màu phim (${LUTS.length} LUT)</h2>
+<select class="in" onchange="set('lut',+this.value,1)">${opt(LB,S.lut)}</select>
+<label class="text-sm">Cường độ: <b id="lv" class="text-amber-400">${S.lv}</b>/20 · ${lutName()}</label>
+<input type="range" min="1" max="20" value="${S.lv}" class="w-full" oninput="$('#lv').textContent=this.value" onchange="set('lv',+this.value,1)"></div>
+<div class="glass p-4 space-y-3"><h2 class="font-bold">🎵 Nhạc nền &amp; SFX</h2>
+<label class="text-sm"><input type="checkbox" ${S.music?'checked':''} onchange="set('music',this.checked)"> Lồng nhạc nền kịch tính vào video</label>
+<input type="range" min="0" max="1" step=".05" value="${S.mv}" class="w-full" onchange="set('mv',+this.value)">
+<button class="btn w-full" onclick="prevMusic()">▶/■ Nghe thử nhạc hồi hộp</button>
+<div class="grid grid-cols-3 gap-2"><button class="chip" onclick="sfx('beat')">💓 Tim đập</button><button class="chip" onclick="sfx('thunder')">⚡ Sấm</button><button class="chip" onclick="sfx('whoosh')">🌀 Whoosh</button></div></div>`,
+()=>`<div class="glass p-4 space-y-3"><h2 class="font-bold">🔑 Cấu hình API &amp; Xuất bản</h2>
+${[['fal','Fal.ai API Key'],['el','ElevenLabs API Key'],['oai','OpenAI API Key'],['gem','Gemini API Key (viết lời bình)']].map(([k,l])=>`<label class="text-xs text-gray-400">${l}</label><input class="in" type="password" autocomplete="off" value="${esc(K[k]||'')}" onchange="K['${k}']=this.value.trim();LS.vht4k=JSON.stringify(K);toast('Đã lưu')">`).join('')}
+<label class="text-xs text-gray-400">Chất lượng xuất video</label><select class="in" onchange="set('br',+this.value)">${[[2.5,'Chuẩn 2.5 Mbps'],[5,'Cao 5 Mbps'],[8,'Rất cao 8 Mbps']].map(([v,l])=>`<option value="${v}" ${S.br==v?'selected':''}>${l}</option>`).join('')}</select>
+<button class="btn gold w-full" onclick="exportJ()">💾 Xuất dự án (.json)</button><button class="chip w-full" onclick="if(confirm('Xóa toàn bộ dự án?')){S=Object.assign({},D);save();render()}">Xóa dự án</button>
+<p class="text-xs text-gray-500">Khóa API chỉ lưu trong LocalStorage trên thiết bị này.</p></div>`];
+/* ===== ACTIONS ===== */
+function ed(i,v){S.scenes[i].narr=v;S.scenes[i].dur=durOf(v);save()}
+function cp(i){navigator.clipboard&&navigator.clipboard.writeText(P(S.scenes[i])).then(()=>toast('Đã sao chép'))}
+function cf(i,k,v){S.cast[i][k]=k=='age'?+v:v;save()}
+function addC(){if(S.cast.length>=6)return toast('Tối đa 6 nhân vật');const i=S.cast.length;S.cast.push({id:i,name:'Nhân vật '+(i+1),role:'Vai phụ',age:30,outfit:'áo khoác tối màu',feat:'đặc điểm nổi bật',lock:true,face:''});save();render()}
+function delC(i){S.cast.splice(i,1);S.scenes.forEach(s=>{s.chars=s.chars.filter(x=>x!=i).map(x=>x>i?x-1:x)});save();render()}
+function tg(i,j){const c=S.scenes[i].chars,k=c.indexOf(j);if(k>=0){if(c.length>1)c.splice(k,1)}else{if(c.length>=3)return toast('Tối đa 3 nhân vật/khung hình');c.push(j)}save();render()}
+function face(i,inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);S.cast[i].face=c.toDataURL('image/jpeg',.8);save();render()};im.src=r.result};r.readAsDataURL(f)}
+function loc(v){if(!S.scenes.length)return toast('Tạo kịch bản trước');S.scenes[S.libTo].loc=v;save();toast(`Cảnh ${S.libTo+1} → ${v}`)}
+function exportJ(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,copyright:COPY},null,1)],{type:'application/json'}));a.download='vht-project.json';a.click()}
+/* ===== AUDIO ===== */
+const AC=window.AudioContext||window.webkitAudioContext;let pac,pstop=null;
+const noise=(ac,s)=>{const b=ac.createBuffer(1,ac.sampleRate*s,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b};
+function env(ac,out,t,peak,dur){const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+dur);g.connect(out);return g}
+function sBeat(ac,out,t){[0,.2].forEach(d=>{const o=ac.createOscillator();o.frequency.value=55;o.connect(env(ac,out,t+d,.9,.25));o.start(t+d);o.stop(t+d+.3)})}
+function sWhoosh(ac,out,t){const s=ac.createBufferSource();s.buffer=noise(ac,1);const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(300,t);f.frequency.exponentialRampToValueAtTime(3500,t+.6);s.connect(f);f.connect(env(ac,out,t,.5,.7));s.start(t);s.stop(t+1)}
+function sThunder(ac,out,t){const s=ac.createBufferSource();s.buffer=noise(ac,3);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=220;s.connect(f);f.connect(env(ac,out,t,1,2.6));s.start(t);s.stop(t+3)}
+function music(ac,out,mood,vol,len){const g=ac.createGain();g.gain.value=vol*.3;g.connect(out);const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;f.connect(g);
+ const os=[1,1.5,2.01].map((m,i)=>{const o=ac.createOscillator();o.type=i?'sawtooth':'triangle';o.frequency.value=mood*m*(1+i*.004);o.connect(f);o.start();return o});
+ const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.12;lg.gain.value=250;l.connect(lg);lg.connect(f.frequency);l.start();os.push(l);
+ const bg=ac.createGain();bg.gain.value=vol;bg.connect(out);for(let t=ac.currentTime+.5;t<ac.currentTime+len;t+=1.1)sBeat(ac,bg,t);
+ return()=>{os.forEach(o=>{try{o.stop()}catch(e){}});g.disconnect();bg.disconnect()}}
+function prevMusic(){if(pstop){pstop();pstop=null;pac.close();return}pac=new AC();pac.resume();pstop=music(pac,pac.destination,G[S.genre].mood,S.mv,60)}
+function sfx(k){const a=new AC();a.resume();({beat:sBeat,thunder:sThunder,whoosh:sWhoosh})[k](a,a.destination,a.currentTime+.05);setTimeout(()=>a.close(),4000)}
+async function eleven(text){if(!K.el)throw new Error('Chưa nhập ElevenLabs API Key (tab API)');
+ const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+S.vid,{method:'POST',headers:{'xi-api-key':K.el,'Content-Type':'application/json',Accept:'audio/mpeg'},body:JSON.stringify({text,model_id:S.model,voice_settings:{stability:.5,similarity_boost:.8}})});
+ if(!r.ok)throw new Error('ElevenLabs '+r.status);return r.arrayBuffer()}
+async function testEL(){try{toast('Đang tạo giọng Adam…');const b=await eleven($('#vt').value);const a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/mpeg'})));a.play()}catch(e){toast(e.message)}}
+function voices(){return speechSynthesis.getVoices()}
+function testOff(){speak($('#vt').value,true)}
+function speak(t,adam){if(!window.speechSynthesis)return toast('Trình duyệt không hỗ trợ giọng đọc');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=voices().filter(x=>/vi/i.test(x.lang));
+ u.lang='vi-VN';if(v.length)u.voice=(adam?v.find(x=>/male|nam/i.test(x.name)):v.find(x=>x.name==S.sec))||v[0];u.pitch=adam?.45:1;u.rate=adam?.88:1;speechSynthesis.speak(u)}
+/* ===== FAL.AI ===== */
+async function renderFal(){
+ if(!K.fal)return toast('Nhập Fal.ai API Key ở tab API');if(!S.scenes.length)return toast('Tạo kịch bản trước');
+ const out=$('#falout');out.innerHTML='';const H={Authorization:'Key '+K.fal,'Content-Type':'application/json'};
+ await Promise.all(S.scenes.map(async(s,i)=>{const d=document.createElement('div');d.className='text-xs p-2 rounded bg-black/40';d.textContent=`Cảnh ${i+1}: đang gửi…`;out.appendChild(d);
+  try{const r=await fetch('https://queue.fal.run/'+S.fal,{method:'POST',headers:H,body:JSON.stringify({prompt:P(s),aspect_ratio:S.ratio,duration:'5'})});
+   if(!r.ok)throw new Error('HTTP '+r.status);const q=await r.json();
+   for(let k=0;k<120;k++){await new Promise(z=>setTimeout(z,5000));const st=await(await fetch(q.status_url,{headers:H})).json();d.textContent=`Cảnh ${i+1}: ${st.status}`;
+    if(st.status=='COMPLETED'){const res=await(await fetch(q.response_url,{headers:H})).json(),u=res.video&&res.video.url;d.innerHTML=u?`Cảnh ${i+1} ✔ <video src="${u}" controls playsinline class="w-full rounded mt-1"></video><a class="text-amber-400" href="${u}" target="_blank">Tải về</a>`:`Cảnh ${i+1}: không có video`;return}}
+   d.textContent=`Cảnh ${i+1}: quá thời gian`}catch(e){d.textContent=`Cảnh ${i+1} lỗi: ${e.message}`}}))}
+/* ===== LOCAL CANVAS RENDERER ===== */
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hash=s=>[...s].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7);
+const FI={};function faceImg(c){if(!c.face)return null;if(!FI[c.face]){const i=new Image();i.src=c.face;FI[c.face]=i}return FI[c.face]}
+function wrap(x,t,w){const ws=t.split(' '),L=[];let l='';ws.forEach(a=>{if(x.measureText(l+' '+a).width>w&&l){L.push(l);l=a}else l=(l+' '+a).trim()});L.push(l);return L}
+function drawF(x,W,H,s,i,t,dur,total,sc){
+ const h=Math.abs(hash(s.loc))%360,r=rng(hash(s.loc));x.save();x.clearRect(0,0,W,H);
+ const k=t/dur,z=1+.08*k;x.translate(W/2,H/2);x.scale(z,z);x.translate(-W/2-(k*W*.02),-H/2);
+ let gr=x.createLinearGradient(0,0,0,H);gr.addColorStop(0,`hsl(${h},45%,10%)`);gr.addColorStop(1,`hsl(${(h+50)%360},55%,26%)`);x.fillStyle=gr;x.fillRect(-W*.1,-H*.1,W*1.2,H*1.2);
+ for(let b=0;b<9;b++){const bw=W*(.08+r()*.12),bh=H*(.15+r()*.35);x.fillStyle=`hsla(${h},30%,${6+r()*8}%,.9)`;x.fillRect(b*W/8-bw/2,H*.72-bh,bw,bh)}
+ x.fillStyle='rgba(0,0,0,.55)';x.fillRect(-W*.1,H*.72,W*1.2,H*.4);
+ if(/mưa|bão/.test(s.loc)){x.strokeStyle='rgba(200,220,255,.35)';for(let d=0;d<70;d++){const px=(r()*W+t*120*(1+r()))%W,py=((r()*H)+t*900*(.6+r()))%H;x.beginPath();x.moveTo(px,py);x.lineTo(px-4,py+22);x.stroke()}}
+ const L=x.createRadialGradient(W*(.3+.4*k),H*.35,0,W*(.3+.4*k),H*.35,W*.6);L.addColorStop(0,'rgba(255,200,120,.28)');L.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=L;x.fillRect(-W*.1,-H*.1,W*1.2,H*1.2);
+ const cs=s.chars.map(j=>S.cast[j]).filter(Boolean),n=cs.length;
+ cs.forEach((c,j)=>{const cx=W*(n==1?.5:.25+.5*j/(n-1)),cy=H*.6,R=W*(n==1?.17:.12);
+  x.fillStyle='rgba(8,10,16,.92)';x.beginPath();x.ellipse(cx,cy+R*2.2,R*1.7,R*2.2,0,Math.PI,0);x.fill();x.strokeStyle='rgba(239,68,68,.55)';x.lineWidth=3;x.stroke();
+  const im=faceImg(c);x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();if(im&&im.complete&&im.naturalWidth)x.drawImage(im,cx-R,cy-R,R*2,R*2);else{x.fillStyle='#1f2937';x.fill();x.fillStyle='#e5e7eb';x.font=`bold ${R}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(c.name[0],cx,cy)}x.restore();
+  x.fillStyle='#fff';x.font=`600 ${W*.032}px sans-serif`;x.textAlign='center';x.textBaseline='alphabetic';x.fillText(c.name,cx,cy+R+W*.05)});
+ x.restore();
+ const lt=lutTint();x.globalAlpha=lt.a;x.globalCompositeOperation='overlay';x.fillStyle=lt.c;x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';x.globalAlpha=1;
+ const v=x.createRadialGradient(W/2,H/2,W*.3,W/2,H/2,H*.75);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.7)');x.fillStyle=v;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,255,255,.08)';for(let g=0;g<80;g++)x.fillRect(Math.random()*W,Math.random()*H,1.5,1.5);
+ const bar=H*.06;x.fillStyle='#000';x.fillRect(0,0,W,bar);x.fillRect(0,H-bar,W,bar);
+ x.textAlign='left';x.fillStyle='#F59E0B';x.font=`700 ${W*.028}px sans-serif`;x.fillText('VHT MOVIE REVIEW AI V4',W*.04,bar*.65);
+ x.textAlign='right';x.fillStyle='#fff';x.fillText(`${i+1}/${sc}`,W*.96,bar*.65);
+ x.textAlign='left';x.font=`${W*.03}px sans-serif`;x.fillStyle='rgba(255,255,255,.8)';x.fillText('📍 '+s.loc,W*.04,bar+W*.05);
+ if(i==0&&t<2.2){x.globalAlpha=Math.min(1,(2.2-t));x.textAlign='center';x.fillStyle='#EF4444';x.font=`900 ${W*.07}px sans-serif`;wrap(x,S.film||S.title,W*.85).forEach((l,q)=>x.fillText(l,W/2,H*.3+q*W*.085));x.globalAlpha=1}
+ const words=s.narr.split(' '),act=Math.min(words.length-1,Math.floor(k*words.length)),x0=W*.06;x.font=`800 ${W*.05}px sans-serif`;x.textAlign='center';
+ const ls=wrap(x,s.narr,W*.88);let wi=0,y=H*.8-ls.length*W*.035;
+ ls.forEach(l=>{x.lineWidth=6;x.strokeStyle='#000';x.strokeText(l,W/2,y);const lw=l.split(' ');x.fillStyle=wi+lw.length-1<act?'#F59E0B':'#fff';x.fillText(l,W/2,y);wi+=lw.length;y+=W*.07});
+ x.textAlign='center';x.font=`${W*.024}px sans-serif`;x.fillStyle='rgba(255,255,255,.75)';x.fillText(COPY,W/2,H-bar*.35);
+ if(t<.25){x.fillStyle=`rgba(255,255,255,${(.25-t)*3})`;x.fillRect(0,0,W,H)}
+}
+async function renderLocal(){
+ if(!S.scenes.length)return toast('Tạo kịch bản trước');if(!window.MediaRecorder)return toast('Trình duyệt không hỗ trợ MediaRecorder');
+ const cv=$('#cv'),[W,H]=S.ratio=='9:16'?[540,960]:[960,540];cv.width=W;cv.height=H;const x=cv.getContext('2d'),st=$('#st'),btn=$('#rb');btn.disabled=true;
+ const ac=new AC();await ac.resume();const dest=ac.createMediaStreamDestination(),bufs=[];
+ for(let i=0;i<S.scenes.length;i++){bufs[i]=null;if(K.el){st.textContent=`Tạo giọng Adam cảnh ${i+1}/${S.scenes.length}…`;try{bufs[i]=await ac.decodeAudioData(await eleven(S.scenes[i].narr))}catch(e){toast(e.message);K.el=''}}}
+ const durs=S.scenes.map((s,i)=>(bufs[i]?Math.max(bufs[i].duration+.6,3):s.dur)/S.cut),total=durs.reduce((a,b)=>a+b,0);
+ const mime=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+ const stream=new MediaStream([...cv.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);
+ const rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:S.br*1e6}:{}),ch=[];rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ const T0=ac.currentTime+.3;let stopM=null;if(S.music)stopM=music(ac,dest,G[S.genre].mood,S.mv,total+2);
+ let acc=0;durs.forEach((d,i)=>{const t=T0+acc;if(i)sWhoosh(ac,dest,t-.1);if(bufs[i]){const src=ac.createBufferSource();src.buffer=bufs[i];src.playbackRate.value=Math.min(S.cut,1.3);src.connect(dest);src.start(t+.2)}acc+=d});
+ const ext=mime.includes('mp4')?'mp4':'webm';
+ rec.onstop=()=>{stopM&&stopM();ac.close();const url=URL.createObjectURL(new Blob(ch,{type:mime||'video/webm'}));
+  $('#vo').innerHTML=`<video src="${url}" controls playsinline class="w-full rounded-xl mt-3"></video><a class="btn gold block text-center mt-2" download="vht-review.${ext}" href="${url}">⬇ Tải video .${ext}</a>`;st.textContent='Hoàn tất.';btn.disabled=false};
+ rec.start(500);const t0=performance.now();
+ (function loop(){const t=(performance.now()-t0)/1000;if(t>=total){$('#pg').style.width='100%';rec.stop();return}
+  let a=0,i=0;while(i<durs.length-1&&t>=a+durs[i]){a+=durs[i];i++}drawF(x,W,H,S.scenes[i],i,t-a,durs[i],S.scenes.length);
+  $('#pg').style.width=(t/total*100)+'%';st.textContent=`Đang ghi cảnh ${i+1}/${S.scenes.length} · ${Math.ceil(total-t)}s còn lại (giữ màn hình sáng)`;requestAnimationFrame(loop)})();
+}
+/* ===== SHELL ===== */
+function render(){
+ const nv=$('#nav'),sl=nv.scrollLeft,pt=window._pt;
+ nv.innerHTML=TABS.map((t,i)=>`<button class="${S.tab==i?'on':''}" onclick="set('tab',${i},1);scrollTo(0,0)"><i data-lucide="${t[0]}" style="width:20px;height:20px"></i>${t[1]}</button>`).join('');
+ nv.scrollLeft=sl;
+ if(pt!==S.tab){const b=nv.children[S.tab];if(b)nv.scrollLeft=b.offsetLeft-(nv.clientWidth-b.offsetWidth)/2}
+ window._pt=S.tab;
+ $('#main').innerHTML=T[S.tab]();
+ if(window.lucide)lucide.createIcons();
+ if(S.tab==3&&window.speechSynthesis){const f=()=>{const sv=$('#sv');if(sv)sv.innerHTML=voices().map(v=>`<option ${S.sec==v.name?'selected':''}>${esc(v.name)}</option>`).join('')};f();speechSynthesis.onvoiceschanged=f}
+}
+render();setTimeout(()=>{$('#splash').style.opacity=0;setTimeout(()=>$('#splash').remove(),800)},1800);
+</script></body></html>
